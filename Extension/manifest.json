@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "UI to Code Locator",
+  "version": "1.0",
+  "description": "Select UI elements and locate their source code",
+  "permissions": ["scripting", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icon-off.png",
+      "32": "icon-off.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["styles.css"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["react-fiber-hook.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
